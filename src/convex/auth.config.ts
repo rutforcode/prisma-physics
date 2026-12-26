@@ -1,11 +1,7 @@
 import type { AuthConfig } from "convex/server";
 
-// Freebuff-signed federated tokens (see freebuff web's
-// src/lib/vly-convex-jwt.ts) let a signed-in freebuff.com user carry their
-// identity into this project without going through local sign-in. customJwt
-// is correct for this provider: freebuff's tokens and JWKS both carry a
-// `kid` header, which the customJwt validation path requires.
-const freebuffIssuer =
+// The federated provider signs tokens with a key ID for custom JWT validation.
+const federatedIssuer =
   process.env.VLY_CONVEX_AUTH_ISSUER ?? "https://freebuff.com";
 
 export default {
@@ -24,8 +20,8 @@ export default {
     },
     {
       type: "customJwt",
-      issuer: freebuffIssuer,
-      jwks: `${freebuffIssuer}/api/web/.well-known/jwks.json`,
+      issuer: federatedIssuer,
+      jwks: `${federatedIssuer}/api/web/.well-known/jwks.json`,
       applicationID: "vly-convex",
       algorithm: "RS256",
     },

@@ -1,7 +1,7 @@
 {
-  "name": "freebuff.com application",
-  "short_name": "freebuff.com",
-  "description": "freebuff.com application",
+  "name": "Prisma Physics",
+  "short_name": "Prisma",
+  "description": "Prisma Physics",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

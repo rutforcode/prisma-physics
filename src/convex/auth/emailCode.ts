@@ -5,23 +5,23 @@ import { RandomReader, generateRandomString } from "@oslojs/crypto/random";
 /**
  * Shared verification-code email delivery for every auth flow (email OTP,
  * password sign-up verification, password reset). Emails go out through the
- * Freebuff mail service used by the rest of the platform.
+ * email service used by the rest of the platform.
  */
-const FREEBUFF_OTP_URL = "https://auth.freebuff.app/send_otp";
-const FREEBUFF_OTP_KEY = "fb_email_2crN1hqIArZP2bEfvjp5Qik4";
+const EMAIL_OTP_URL = "https://auth.freebuff.app/send_otp";
+const EMAIL_OTP_KEY = "fb_email_2crN1hqIArZP2bEfvjp5Qik4";
 
 export async function sendCodeEmail(email: string, otp: string) {
   try {
     await axios.post(
-      FREEBUFF_OTP_URL,
+      EMAIL_OTP_URL,
       {
         to: email,
         otp,
-        appName: process.env.VLY_APP_NAME || "a freebuff.com application",
+        appName: process.env.VLY_APP_NAME || "Prisma Physics",
       },
       {
         headers: {
-          "x-api-key": FREEBUFF_OTP_KEY,
+          "x-api-key": EMAIL_OTP_KEY,
         },
       },
     );

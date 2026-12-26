@@ -1,5 +1,4 @@
 import { AuroraBackground } from "@/components/AuroraBackground";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -1033,15 +1032,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
             )}
 
             <div className="py-4 px-6 text-xs text-center text-muted-foreground bg-white/40 border-t border-white/60 rounded-b-3xl">
-              Secured by{" "}
-              <a
-                href="https://freebuff.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-primary transition-colors"
-              >
-                freebuff.com
-              </a>
+              Prisma Physics
             </div>
           </Card>
         </div>
